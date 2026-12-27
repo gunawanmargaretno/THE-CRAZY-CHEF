@@ -35,7 +35,10 @@ function useTarget(obj){if(obj.userData.ingredient){selected=obj.userData.type;c
  if(obj.name==='stove'||obj===pan){openStation('KOMPOR','Atur api, aduk dengan gerakan melingkar, lalu balik.',[{label:'API +',fn:()=>{heat=Math.min(100,heat+15);toast(`Api ${heat}%`);}},{label:'ADUK',fn:()=>{stir++;toast(`Aduk ${stir} kali`);}},{label:'BALIK',fn:flip},{label:'SELESAI',fn:closeStation}]);return;}
  if(obj===plate){openStation('PIRING','Pindahkan masakan ke piring sebelum disajikan.',[{label:'PINDAHKAN',fn:()=>{if(items.length){toast('Masakan dipindahkan ke piring.');station='plate';}else toast('Belum ada masakan!');}},{label:'SELESAI',fn:closeStation}]);return;}
  if(obj.name==='serving window'){serve();}}
-function addIngredient(type){const d=INGREDIENTS[type];if(type==='expiredChicken')toast('PERINGATAN: bahan kedaluwarsa!');items.push({type,grams:d.grams,doneness:0,cut:0});const mesh=ingredientMeshes.get(type);if(mesh){mesh.visible=false;}toast(`${d.name} ditambahkan ke pesanan.`);}
+function addIngredient(type){const d=INGREDIENTS[type];if(type==='expiredChicken'){
+  toast('BAHAN KEDALUWARSA! Tidak bisa digunakan.');
+  return;
+}items.push({type,grams:d.grams,doneness:0,cut:0});const mesh=ingredientMeshes.get(type);if(mesh){mesh.visible=false;}toast(`${d.name} ditambahkan ke pesanan.`);}
 function chop(){const item=items.find(i=>i.type==='chicken'||i.type==='expiredChicken');if(!item){toast('Ambil ayam terlebih dahulu.');return;}cutCount++;item.cut=cutCount;toast(cutCount<3?`Iris ${cutCount}/3`:`Potongan dadu ${cutCount-2}/3`);if(cutCount>=6){toast('Ayam selesai dipotong!');cutCount=0;}}
 function flip(){if(!items.some(i=>INGREDIENTS[i.type].cookable)){toast('Masukkan bahan ke wajan dahulu.');return;}for(const i of items)if(INGREDIENTS[i.type].cookable)i.doneness=Math.min(100,i.doneness+8);toast('Wajan dibalik!');}
 function serve(){if(!items.length){toast('Belum ada bahan di piring!');return;}const result=evaluateDish(items,{umami:30,spicy:20,salty:25,sweet:10,doneness:55,tolerance:18,price:12000},LEVELS[career.level].strictness);const outcome=applyCareerDish(career,result);save();refresh();toast(`${result.reaction} • Skor ${result.score} • ${outcome}`);$('orderHint').textContent=`Hasil: ${result.reaction} (${result.score}/100). Pesanan berikutnya siap!`;items=[];stir=0;doneness=0;heat=0;}
