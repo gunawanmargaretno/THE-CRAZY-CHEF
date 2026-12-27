@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#171923" />
+  <meta name="description" content="THE CRAZY CHEF - simulator memasak 3D FPP." />
+  <title>THE CRAZY CHEF</title>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud">
+    <header class="topbar"><div><b>THE CRAZY CHEF</b><small id="levelLabel">WARUNG • LEVEL 1</small></div><div class="stats"><span>★ <b id="rep">40</b></span><span>Rp <b id="money">0</b></span></div></header>
+    <div id="orderCard"><small>PESANAN MASUK</small><b id="orderName">Nasi Ayam Gila</b><span id="orderHint">Ambil ayam, potong, masak, lalu sajikan.</span></div>
+    <div id="toast" aria-live="polite">Selamat datang, Chef!</div>
+    <div id="interaction" class="hidden"><b id="stationTitle">TALENAN</b><span id="stationHint">Ketuk bahan untuk berinteraksi</span><div id="stationActions"></div></div>
+    <div class="bottom-ui"><div id="joystick"><div id="stick"></div></div><div class="right-controls"><button id="interactBtn">INTERAKSI</button><button id="serveBtn">SAJIKAN</button></div></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
